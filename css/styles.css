@@ -51,27 +51,52 @@ a {
 
 nav {
   display: flex;
-  gap: 30px;
-  font-size: 0.92rem;
+  align-items: center;
+  gap: 1.5rem;
 }
 
-nav a,
-.text-link {
-  transition: color 0.2s ease;
+.nav-dropdown {
+  position: relative;
 }
 
-nav a:hover,
-.text-link:hover {
-  color: var(--orange);
+.nav-dropdown summary {
+  cursor: pointer;
+  list-style: none;
 }
 
-.hero {
+.nav-dropdown summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-dropdown summary::after {
+  content: " ▾";
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  min-width: 220px;
+  padding: 0.5rem;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  min-height: 520px;
-  background: #f1eee4;
+  gap: 0.25rem;
+  background: #fff;
+  border: 1px solid #e8e2d8;
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 10%);
 }
 
+.dropdown-menu a {
+  padding: 0.6rem 0.75rem;
+  text-decoration: none;
+  border-radius: 0.3rem;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+  background: #f4f0e8;
+}
 .hero-copy {
   align-self: center;
   padding: 70px 12% 70px 16%;
@@ -412,5 +437,130 @@ h2 {
     flex-direction: column;
     gap: 8px;
     padding: 22px 7%;
+  }
+}
+/* Accessibility and responsive improvements */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+/* Make keyboard focus easy to see */
+:focus-visible {
+  outline: 3px solid #a74320;
+  outline-offset: 3px;
+}
+
+nav a,
+.text-link,
+.button,
+.question-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Keep form controls comfortable to use on touch screens */
+.question-form input,
+.question-form textarea {
+  min-height: 44px;
+  font-size: 1rem; /* Prevents iOS from zooming on input focus */
+}
+
+.question-form textarea {
+  min-height: 120px;
+}
+
+/* Honor users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Tablet */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .site-header {
+    padding-inline: 5%;
+  }
+
+  .hero-copy {
+    padding: 60px 8%;
+  }
+
+  .section {
+    padding: 75px 6%;
+  }
+
+  .dish-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .forum-layout {
+    gap: 28px;
+  }
+}
+
+/* Phone */
+@media (max-width: 760px) {
+  .site-header {
+    padding: 18px 6%;
+  }
+
+  nav {
+    gap: 8px 16px;
+  }
+
+  .hero-copy {
+    padding: 48px 7%;
+  }
+
+  .hero-image {
+    min-height: 260px;
+  }
+
+  .section {
+    padding: 56px 6%;
+  }
+
+  .dish-grid,
+  .forum-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .section-heading {
+    gap: 10px;
+  }
+
+  .question-form,
+  .question-card {
+    padding: 20px;
+  }
+
+  .site-footer {
+    padding: 22px 6%;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  h1 {
+    font-size: clamp(2.25rem, 12vw, 2.7rem);
+  }
+
+  .question-card {
+    gap: 10px;
+    padding: 16px;
   }
 }
